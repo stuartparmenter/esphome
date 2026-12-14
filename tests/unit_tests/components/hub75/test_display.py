@@ -132,16 +132,16 @@ def test_unused_address_pins_can_be_omitted(
 @pytest.mark.parametrize(
     ("options", "without", "match"),
     [
-        pytest.param({"panel_width": 0}, (), "at least 1", id="zero_width"),
-        pytest.param({"panel_height": 0}, (), "at least 1", id="zero_height"),
+        pytest.param({"panel_width": 0}, (), "higher than 0", id="zero_width"),
+        pytest.param({"panel_height": 0}, (), "higher than 0", id="zero_height"),
         pytest.param(
             {"panel_width": 0, "scan_wiring": "SCAN_1_8_32PX_INTERLEAVED"},
             (),
-            "at least 1",
+            "higher than 0",
             id="zero_width_four_scan",
         ),
-        pytest.param({"layout_cols": 0}, (), "at least 1", id="zero_layout_cols"),
-        pytest.param({"layout_rows": 0}, (), "at least 1", id="zero_layout_rows"),
+        pytest.param({"layout_cols": 0}, (), "higher than 0", id="zero_layout_cols"),
+        pytest.param({"layout_rows": 0}, (), "higher than 0", id="zero_layout_rows"),
         pytest.param(
             {"scan_flags": ["reverse_slots"]},
             (),

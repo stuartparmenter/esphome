@@ -623,11 +623,11 @@ CONFIG_SCHEMA = cv.All(
             # Board preset (optional - provides default pin mappings)
             cv.Optional(CONF_BOARD): cv.one_of(*BOARDS.keys(), lower=True),
             # Panel dimensions
-            cv.Required(CONF_PANEL_WIDTH): cv.int_range(min=1),
-            cv.Required(CONF_PANEL_HEIGHT): cv.int_range(min=1),
+            cv.Required(CONF_PANEL_WIDTH): cv.positive_not_null_int,
+            cv.Required(CONF_PANEL_HEIGHT): cv.positive_not_null_int,
             # Multi-panel layout
-            cv.Optional(CONF_LAYOUT_ROWS): cv.int_range(min=1),
-            cv.Optional(CONF_LAYOUT_COLS): cv.int_range(min=1),
+            cv.Optional(CONF_LAYOUT_ROWS): cv.positive_not_null_int,
+            cv.Optional(CONF_LAYOUT_COLS): cv.positive_not_null_int,
             cv.Optional(CONF_LAYOUT): cv.enum(PANEL_LAYOUTS, upper=True, space="_"),
             # Panel hardware configuration
             cv.Optional(CONF_SCAN_WIRING): _validate_scan_wiring,
@@ -804,7 +804,7 @@ async def to_code(config: ConfigType) -> None:
     if CONF_GAMMA_CORRECT in config:
         cg.add_build_flag(f"-DHUB75_GAMMA_MODE={config[CONF_GAMMA_CORRECT].enum_value}")
 
-    # Address pins the panel does not use are left out of the config
+    # Address pins left out of the config are unused (-1)
     pin_expressions = {
         field: await cg.gpio_pin_expression(config[conf_key])
         for conf_key, field in PIN_MAPPING.items()
